@@ -69,3 +69,46 @@ test('unverified ritual and language preferences are surfaced', () => {
   assert.equal(session.language, 'hi');
   assert.equal(plan(session.requirements).kind, 'check-ritual');
 });
+test('a wheelchair requirement for a companion takes precedence over stairs being okay', () => {
+  let session = advance(newSession(), 'Jaipur in the morning. Stairs are okay for me, but my friend needs a wheelchair.');
+  assert.equal(session.requirements.access, 'wheelchair');
+  assert.equal(plan(session.requirements).kind, 'check-access');
+  session = advance(session, 'No wheelchair needed, but I still need a step-free entrance.');
+  assert.equal(session.requirements.access, 'stairs');
+  session = advance(session, 'Stairs are okay now.');
+  assert.equal(session.requirements.access, 'none');
+});
+
+test('24-hour return deadlines are separate from requested visit times', () => {
+  const session = advance(newSession(), 'Jaipur in the evening, back by 18:00.');
+  assert.equal(session.requirements.deadline, 1080);
+  assert.equal(session.requirements.exactTime, null);
+  assert.equal(session.requirements.period, 'evening');
+  const options = plan(session.requirements).options;
+  assert.ok(options.length);
+  assert.ok(options.every(option => option.slot.end < 1080));
+  const exact = extract('Jaipur at 16:45, back by 18:00');
+  assert.equal(exact.exactTime, 1005);
+  assert.equal(exact.deadline, 1080);
+  assert.equal(extract('Jaipur at 4:45 pm, back by 6 pm').deadline, 1080);
+});
+
+test('Hinglish time words before mandir are not treated as a temple name', () => {
+  let session = advance(newSession('mixed'), 'Jaipur mein Dadi ke saath subah 9 baje mandir jaana hai.');
+  assert.equal(session.requirements.city, 'Jaipur');
+  assert.equal(session.requirements.unknownPlace, null);
+  assert.equal(session.requirements.exactTime, 540);
+  assert.equal(session.question, 'access');
+  session = advance(session, 'No');
+  assert.equal(plan(session.requirements).kind, 'recommend');
+});
+
+test('switching to a deity clears an incompatible previously selected temple', () => {
+  let session = advance(newSession(), 'I want to visit Birla Mandir in the morning.');
+  assert.equal(session.requirements.temple, 'birla');
+  session = advance(session, 'Changing to a Krishna temple.');
+  assert.equal(session.requirements.temple, null);
+  assert.equal(session.requirements.deity, 'krishna');
+  assert.equal(session.requirements.period, 'morning');
+  assert.ok(plan(session.requirements).options.some(option => option.temple.id === 'govind'));
+});
