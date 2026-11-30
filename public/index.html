@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan a temple visit in Jaipur by voice with Templore.">
+  <title>Templore · Voice-first temple visits</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#planner">Skip to the planner</a>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="./" aria-label="Templore home"><img class="brand-sticker" src="./temple.png" alt="">TEMPLORE</a>
+    <nav aria-label="Main"><button class="nav-link" data-guide>Temple guide</button><a href="#about">About</a></nav>
+  </div></header>
+  <main class="wrap">
+    <div class="hero">
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow">YOUR VOICE. YOUR FAITH. YOUR JOURNEY.</p>
+        <h1 id="title">Where would you<br class="desktop-break"> like to <em>go?</em></h1>
+        <p class="lead">Tell us about your temple visit. We’ll help you plan around your time, your companions and the access you need.</p>
+        <section id="planner" aria-label="Voice planner" class="planner">
+          <div class="planner-head"><label for="language">Speak in</label>
+            <select id="language"><option value="en">English</option><option value="hi" lang="hi">हिन्दी (Hindi)</option><option value="mixed">Hinglish</option></select>
+          </div>
+          <div class="voice-main">
+            <button class="mic" id="mic" aria-label="Start microphone" aria-describedby="hint">
+              <svg width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5.5 10v2a6.5 6.5 0 0 0 13 0v-2M12 18.5V22m-3 0h6"/></svg>
+            </button>
+            <div><strong id="mic-title">Tap to speak</strong>
+              <p id="hint" role="status">Ready to listen</p></div>
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <p id="error" class="warning" role="alert" hidden></p>
+          <p id="live-transcript" class="transcript" hidden></p>
+          <div id="reply" class="reply" hidden>
+            <p id="prompt" aria-live="polite"></p><button type="button" id="listen-question" class="quiet">Listen to question</button>
+          </div>
+          <details id="text-panel">
+            <summary id="text-summary">Type instead</summary>
+            <form id="message-form">
+              <label id="message-label" for="message">Describe your visit</label>
+              <textarea id="message" maxlength="600" rows="3" required placeholder="For example, Jaipur in the morning with my grandmother"></textarea>
+              <button id="submit" type="submit" class="primary">Continue</button>
+            </form>
+          </details>
+          <div id="conversation" hidden>
+            <p id="requirements"></p>
+            <details><summary>Conversation transcript</summary><ol id="history"></ol></details>
+            <button id="restart" class="quiet" type="button">Start over</button>
+          </div>
+        </section>
+        <section id="examples" class="examples" aria-label="Voice request examples">
+          <p class="eyebrow">TRY SAYING</p>
+          <p id="example">“I’d like to visit a temple in Jaipur with my grandmother. She can’t climb stairs.”</p>
+        </section>
+      </section>
+      <figure class="postcard">
+        <div class="arch"><img src="./heritage.jpg" width="1024" height="1536" alt="Illustration of a sandstone arch framing a temple spire"></div>
+        <img class="sticker sticker-temple" src="./temple.png" alt="">
+        <img class="sticker sticker-lotus" src="./lotus.png" alt="">
+        <figcaption><div><small>Architectural illustration</small><strong>Jaipur, Rajasthan</strong></div><button data-guide>Explore temples</button></figcaption>
+      </figure>
+    </div>
+    <section id="result" class="result" aria-labelledby="result-title" hidden>
+      <div class="result-heading"><div><p class="eyebrow">YOUR VISIT PLAN</p><h2 id="result-title" tabindex="-1">Your Jaipur itinerary</h2></div>
+        <div class="actions">
+          <button id="listen-plan" class="primary">Listen to plan</button>
+          <button id="copy">Copy</button>
+          <button id="share">Share</button>
+          <button id="modify">Modify visit</button>
+        </div>
+      </div>
+      <p id="plan-message" class="plan-message"></p>
+      <div id="options" class="options"></div>
+      <details><summary>Read the spoken summary</summary><p id="speech-text"></p></details>
+      <p id="action-status" role="status"></p>
+    </section>
+    <section id="about" class="about">
+      <h2><img class="about-lotus" src="./lotus.png" alt="">About Templore</h2>
+      <p>Templore helps devotees and families plan temple visits by voice. This prototype covers five temples in Jaipur. Hours can change, and a step-free route to the darshan area should be confirmed directly with the temple.</p>
+      <p>Your conversation stays in this tab’s memory. Your browser may send microphone audio to its speech recognition provider. You can use the planner by typing without sending microphone audio.</p>
+    </section>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="guide-head"><h2 id="guide-title">Jaipur temple guide</h2><button id="close-guide" aria-label="Close temple guide">×</button></div>
+    <p>Select a temple to see its location, visit estimate and access information.</p>
+    <div id="guide-list"></div>
+  </dialog>
+  <footer><div class="wrap footer-inner"><span>TEMPLORE</span><span>Built for Everyday access for all</span></div></footer>
+</body>
+</html>

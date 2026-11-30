@@ -1,0 +1,5 @@
+services:
+  templore:
+    build: .
+    ports:
+      - "${TEMPLORE_PORT:-3000}:3000"
